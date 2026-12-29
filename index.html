@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Note Share</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8eef3;--paper:#fff;--ink:#14283c;--muted:#566b7f;--mark:#ffd84d;--line:#c5d2dd;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a25;--paper:#172635;--ink:#e6eef5;--muted:#9db0c2;--line:#2d4256;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Hind Siliguri',system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:24px 16px}
+h1{margin:0 0 12px;font-size:1.8rem}
+h1 a{color:inherit;text-decoration:none}
+#text{overflow-wrap:anywhere;white-space:pre-wrap;font-size:18px;min-height:50vh;padding:16px;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-top:8px solid var(--mark)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+button,select,input{font:inherit;padding:8px 14px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:inherit}
+button{cursor:pointer}
+.primary{background:var(--mark);border-color:var(--mark);color:#14283c;font-weight:700}
+input{flex:1;min-width:200px}
+a{color:inherit}
+#status,.muted{color:var(--muted)}
+#toolbar{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:1}
+#toolbar>*{font-size:14px;padding:4px 10px;min-height:36px}
+#toolbar label{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+#toolbar input[type=color]{min-width:0;flex:none;width:26px;height:24px;padding:0;border:0}
+#toolbar .on{border-color:#6675e8;color:#6675e8}
+svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.5;vertical-align:middle}
+#text img{max-width:100%}
+#text blockquote{border-left:4px solid var(--mark);margin:8px 0;padding-left:12px}
+#text code,#text pre{font-family:monospace;background:var(--bg);padding:2px 5px}
+ul.check{list-style:none}
+ul.check>li{position:relative}
+ul.check>li::before{content:"☐";position:absolute;left:-1.4em;cursor:pointer}
+ul.check>li[data-done]::before{content:"☑"}
+ul.check>li[data-done]{text-decoration:line-through}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1><a href="./">Note Share</a></h1>
+  <div id="toolbar"><select id="font" aria-label="Font"><option value="Hind Siliguri">Default</option><option value="Arial">Arial</option><option value="Georgia">Georgia</option><option value="Times New Roman">Times</option><option value="Courier New">Courier</option></select><select id="size" aria-label="Size"><option value="18">18</option><option value="12">12</option><option value="14">14</option><option value="16">16</option><option value="20">20</option><option value="24">24</option><option value="32">32</option><option value="48">48</option></select><select id="block" aria-label="Text style"><option value="div">Normal Text</option><option value="h1">Heading 1</option><option value="h2">Heading 2</option><option value="h3">Heading 3</option><option value="pre">Code block</option></select><label>Text <input type="color" id="color" value="#8899aa"></label><label>Highlight <input type="color" id="hilite" value="#fff0c2"></label><select id="spacing" aria-label="Line spacing"><option value="">Line Spacing</option><option value="1">1</option><option value="1.5">1.5</option><option value="2">2</option><option value="2.5">2.5</option></select><button type="button" data-cmd="undo" title="Undo" aria-label="Undo">↶</button><button type="button" data-cmd="redo" title="Redo" aria-label="Redo">↷</button><button type="button" data-cmd="bold" title="Bold" aria-label="Bold"><b>B</b></button><button type="button" data-cmd="italic" title="Italic" aria-label="Italic"><i>I</i></button><button type="button" data-cmd="underline" title="Underline" aria-label="Underline"><u>U</u></button><button type="button" data-cmd="strikeThrough" title="Strikethrough" aria-label="Strikethrough"><s>S</s></button><button type="button" data-act="code" title="Code" aria-label="Code">&lt;/&gt;</button><button type="button" data-cmd="insertUnorderedList" title="Bullet list" aria-label="Bullet list">•≡</button><button type="button" data-cmd="insertOrderedList" title="Numbered list" aria-label="Numbered list">1≡</button><button type="button" data-act="check" title="Checklist" aria-label="Checklist">☑</button><button type="button" data-cmd="indent" title="Indent" aria-label="Indent">⇥</button><button type="button" data-cmd="outdent" title="Outdent" aria-label="Outdent">⇤</button><button type="button" data-act="quote" title="Quote" aria-label="Quote">❞</button><button type="button" data-act="link" title="Link" aria-label="Link">🔗</button><button type="button" data-act="image" title="Image" aria-label="Image">🖼</button><button type="button" data-cmd="insertHorizontalRule" title="Divider" aria-label="Divider">―</button><button type="button" data-cmd="justifyLeft" title="Align Left" aria-label="Align Left"><svg viewBox="0 0 16 16"><path d="M1 3h14M1 6h9M1 9h14M1 12h9"/></svg></button><button type="button" data-cmd="justifyCenter" title="Align Center" aria-label="Align Center"><svg viewBox="0 0 16 16"><path d="M1 3h14M4 6h8M1 9h14M4 12h8"/></svg></button><button type="button" data-cmd="justifyRight" title="Align Right" aria-label="Align Right"><svg viewBox="0 0 16 16"><path d="M1 3h14M6 6h9M1 9h14M6 12h9"/></svg></button><button type="button" data-cmd="justifyFull" title="Align Full" aria-label="Align Full"><svg viewBox="0 0 16 16"><path d="M1 3h14M1 6h14M1 9h14M1 12h14"/></svg></button><button type="button" data-cmd="removeFormat" title="Clear formatting" aria-label="Clear formatting"><s>T</s>ₓ</button><input type="file" id="file" accept="image/*" hidden></div>
+  <div id="text" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Note"></div>
+
+  <div class="row" id="create">
+    <label for="days">Koto din thakbe</label>
+    <select id="days">
+      <option value="1">1 din</option>
+      <option value="7" selected>7 din</option>
+      <option value="30">30 din</option>
+      <option value="180">6 mash</option>
+      <option value="365">1 bochor</option>
+    </select>
+    <button class="primary" id="save">Link toiri korun</button>
+  </div>
+
+  <div id="view" hidden>
+    <div class="row">
+      <input id="link" readonly aria-label="Share link">
+      <button class="primary" id="copy">Link copy korun</button>
+      <button id="again">Notun note</button>
+    </div>
+    <p class="muted" id="expiry"></p>
+  </div>
+
+  <p id="status" role="status"></p>
+  <section id="mine" hidden><h2>Amar note</h2><ul id="list"></ul></section>
+</main>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.3.1/dist/purify.min.js"></script>
+<script src="editor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
